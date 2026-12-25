@@ -10,5 +10,7 @@
   "tutorialmod.configuration.logDirtBlock": "Log Dirt Block",
   "tutorialmod.configuration.magicNumberIntroduction": "Magic Number Text",
   "tutorialmod.configuration.magicNumber": "Magic Number",
-"item.tutorialmod.lifelily" : "Life Lily"
+  "creativetab.tutorialmod.lifelily" : "Life Lily",
+  "item.tutorialmod.durasteel" : "Dura Steel",
+  "creative.tutorialmod.star_wars_tab": "Star Wars"
 }

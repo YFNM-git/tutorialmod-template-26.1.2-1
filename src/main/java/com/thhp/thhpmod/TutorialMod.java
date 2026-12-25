@@ -1,5 +1,7 @@
 package com.thhp.thhpmod;
 
+import com.thhp.thhpmod.block.ModBlocks;
+import com.thhp.thhpmod.creativemodetab.ModCreativeModeTabs;
 import com.thhp.thhpmod.item.ModItems;
 import org.slf4j.Logger;
 
@@ -29,6 +31,11 @@ public class TutorialMod {
     public TutorialMod(IEventBus modEventBus, ModContainer modContainer) {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
+       // this holds the creative mode tabs for the mod.
+        ModCreativeModeTabs.register(modEventBus);
+        //this registers the blocks and calls the ModBlocks class for when a block is needed.
+        ModBlocks.register(modEventBus);
+        //this registers the items and calls the ModItems class for when any item is needed.
         ModItems.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
@@ -49,8 +56,12 @@ public class TutorialMod {
 
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        //Durasteel add item code.
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS){
-        event.accept(ModItems.LIFELILY);
+            event.accept(ModItems.DURASTEEL);
+        }
+        if (event.getTabKey() == CreativeModeTabs.COLORED_BLOCKS){
+            event.accept(ModBlocks.LIFELILY);
         }
     }
 
